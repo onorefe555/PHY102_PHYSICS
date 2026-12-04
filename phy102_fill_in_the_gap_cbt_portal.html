@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHY102 CBT Portal — Electricity, Magnetism & Modern Physics</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth transitions and custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .gap-input {
+      border-bottom: 2px solid #4f46e5;
+      background-color: #f8fafc;
+      transition: all 0.2s ease;
+    }
+    .gap-input:focus {
+      outline: none;
+      background-color: #eef2ff;
+      border-bottom-color: #3730a3;
+      box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Course Title & Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          ⚡
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+            PHY102: Electricity, Magnetism & Modern Physics
+          </h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Fill-in-the-Gap Computer-Based Testing (CBT) Simulator</p>
+        </div>
+      </div>
+
+      <!-- Active Exam Status Pills (Hidden on Setup/Results) -->
+      <div id="examHeaderStatus" class="hidden items-center gap-2 sm:gap-4 shrink-0">
+        <!-- Question Progress Badge -->
+        <div class="hidden md:flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700">
+          <span>Question</span>
+          <span id="headerQCounter" class="text-indigo-600 font-bold">1 / 20</span>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div id="timerContainer" class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-semibold">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay">15:00</span>
+        </div>
+
+        <!-- Mobile Palette Toggle Button -->
+        <button id="mobilePaletteBtn" type="button" class="lg:hidden p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1" title="Toggle Question Grid">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span class="hidden sm:inline">Grid</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Linear Progress Bar -->
+    <div id="topProgressBarContainer" class="hidden w-full bg-slate-100 h-1.5">
+      <div id="topProgressBar" class="bg-indigo-600 h-1.5 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 1. SETUP / START SCREEN ==================== -->
+    <section id="setupScreen" class="max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 px-6 py-8 sm:px-10 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-3">
+            <span>Build by O. Moses</span>
+            <span>You can contact me on : 08167390958</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            PHY102 Fill-in-the-Gap CBT
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Master Electrostatics, Circuits, Magnetism, Electrolysis, Earth's Magnetic Field, AC/Transformers, and Modern Physics with interactive fill-in-the-gap drills curated directly from your course summary.
+          </p>
+        </div>
+
+        <!-- Configuration Form -->
+        <div class="p-6 sm:p-10 space-y-6">
+          <!-- Topic Filter -->
+          <div>
+            <label for="topicSelect" class="block text-sm font-semibold text-slate-700 mb-2">
+              1. Select Study Module / Topic
+            </label>
+            <select id="topicSelect" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition">
+              <option value="ALL">All Modules (Comprehensive 60-Question Bank)</option>
+              <option value="Electrostatics & Coulomb's Law">Electrostatics, Charge & Coulomb's Law</option>
+              <option value="Electric Field, Gauss's Law & Capacitors">Electric Field, Gauss's Law, Potential & Capacitors</option>
+              <option value="Current Electricity & Circuits">Current Electricity, Resistance & Kirchhoff's Rules</option>
+              <option value="Magnetism & Electromagnetism">Magnetism, Solenoids, CRO & Earth's Magnetic Field</option>
+              <option value="Electrolysis & Cells">Electrolysis, Faraday's Laws & Electric Cells</option>
+              <option value="AC, Transformers & Rectification">AC Circuits, Transformers & Rectification</option>
+              <option value="Modern Physics & Radioactivity">Modern Physics, Photoelectric Effect, X-Rays & Radioactivity</option>
+            </select>
+          </div>
+
+          <!-- Number of Questions -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">
+              2. Number of Questions
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="questionCountGroup">
+              <button type="button" data-count="10" class="count-btn py-3 px-4 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-indigo-400 transition">
+                10 Questions
+              </button>
+              <button type="button" data-count="20" class="count-btn py-3 px-4 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-sm font-bold text-indigo-700 transition">
+                20 Questions
+              </button>
+              <button type="button" data-count="35" class="count-btn py-3 px-4 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-indigo-400 transition">
+                35 Questions
+              </button>
+              <button type="button" data-count="ALL" class="count-btn py-3 px-4 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-indigo-400 transition">
+                All Available
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode Selection -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">
+              3. Assessment Mode
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="mode-card cursor-pointer relative flex items-start gap-3 p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 transition">
+                <input type="radio" name="cbtMode" value="practice" checked class="mt-1 text-indigo-600 focus:ring-indigo-500" />
+                <div>
+                  <span class="block text-sm font-bold text-slate-900">Practice Mode</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">Instant answer verification & feedback after each question.</span>
+                </div>
+              </label>
+
+              <label class="mode-card cursor-pointer relative flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-300 transition">
+                <input type="radio" name="cbtMode" value="exam" class="mt-1 text-indigo-600 focus:ring-indigo-500" />
+                <div>
+                  <span class="block text-sm font-bold text-slate-900">Strict Exam Mode</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">Simulates real CBT conditions. Results shown only upon submission.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Timer Toggle & Order -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <span class="block text-sm font-semibold text-slate-800">Countdown Timer</span>
+                <span class="block text-xs text-slate-500">45 seconds allocated per question</span>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="timerToggle" checked class="sr-only peer" />
+                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <span class="block text-sm font-semibold text-slate-800">Shuffle Questions</span>
+                <span class="block text-xs text-slate-500">Randomize question sequence</span>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="shuffleToggle" checked class="sr-only peer" />
+                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <div class="pt-2">
+            <button id="startExamBtn" type="button" class="w-full py-4 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-base shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+              <span>Start CBT Assessment</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE CBT EXAM INTERFACE ==================== -->
+    <section id="examScreen" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left / Main Question Card (8 cols on desktop) -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <!-- Card Top Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span id="questionNumberBadge" class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-extrabold uppercase tracking-wider">
+                  Question 1
+                </span>
+                <span id="questionTopicBadge" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
+                  Electrostatics
+                </span>
+              </div>
+
+              <button id="flagBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span id="flagBtnText">Flag for Review</span>
+              </button>
+            </div>
+
+            <!-- Question Prompt with Inline Blank Visual -->
+            <div class="mb-6">
+              <p id="questionPrompt" class="text-lg sm:text-xl font-medium text-slate-900 leading-relaxed">
+                <!-- Rendered dynamically -->
+              </p>
+            </div>
+
+            <!-- Dedicated Answer Input Box -->
+            <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200">
+              <label for="answerInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Type your answer to fill the gap:
+              </label>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="text"
+                  id="answerInput"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Enter missing word or phrase..."
+                  class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base font-semibold text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 transition"
+                />
+                <button
+                  id="checkAnswerBtn"
+                  type="button"
+                  class="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition shrink-0 flex items-center justify-center gap-1.5"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Check Answer</span>
+                </button>
+              </div>
+              <p class="text-xs text-slate-500 mt-2">
+                Tip: Press <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px] font-mono">Enter</kbd> to verify (Practice Mode) or move to the next question.
+              </p>
+            </div>
+
+            <!-- Instant Feedback Banner (Practice Mode) -->
+            <div id="feedbackBanner" class="hidden mt-5 rounded-xl p-4 border">
+              <div class="flex items-start gap-3">
+                <div id="feedbackIcon" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm"></div>
+                <div class="flex-1">
+                  <h4 id="feedbackTitle" class="text-sm font-bold"></h4>
+                  <p id="feedbackDetail" class="text-xs sm:text-sm mt-1"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold text-slate-700 flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Previous</span>
+            </button>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+              <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+                <span>Next</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button id="openSubmitModalBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-sm transition">
+                Submit Exam
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Question Navigation Palette (4 cols on desktop) -->
+        <aside id="paletteSidebar" class="hidden lg:block lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-24">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+            <h3 class="text-sm font-bold text-slate-900">Question Navigator</h3>
+            <span id="answeredSummaryText" class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">
+              0 / 20 Answered
+            </span>
+          </div>
+
+          <!-- Status Legend -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span>
+              <span>Current</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+              <span>Answered</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>
+              <span>Flagged</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-slate-200 inline-block"></span>
+              <span>Unanswered</span>
+            </div>
+          </div>
+
+          <!-- Numbered Question Grid -->
+          <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto pr-1">
+            <!-- Buttons injected dynamically -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS & REVIEW SCREEN ==================== -->
+    <section id="resultsScreen" class="hidden max-w-4xl mx-auto space-y-6">
+      <!-- Score Summary Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 text-white px-6 py-8 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="text-center sm:text-left">
+            <span id="gradeBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
+              Grade: A (Distinction)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Assessment Completed!</h2>
+            <p class="text-slate-300 text-sm mt-1">Review your fill-in-the-gap responses and compare with the official PHY102 key.</p>
+          </div>
+
+          <!-- Circular Score Display -->
+          <div class="flex flex-col items-center justify-center w-32 h-32 rounded-full border-4 border-indigo-500 bg-slate-800 shrink-0 shadow-inner">
+            <span id="scorePercentage" class="text-3xl font-extrabold text-white">0%</span>
+            <span id="scoreFraction" class="text-xs font-medium text-slate-400 mt-0.5">0 / 20</span>
+          </div>
+        </div>
+
+        <!-- Metrics Row -->
+        <div class="grid grid-cols-3 divide-x divide-slate-200 border-b border-slate-200 bg-slate-50">
+          <div class="p-4 text-center">
+            <span class="block text-xs font-semibold text-slate-500 uppercase">Correct</span>
+            <span id="statCorrect" class="text-xl font-extrabold text-emerald-600 mt-0.5 block">0</span>
+          </div>
+          <div class="p-4 text-center">
+            <span class="block text-xs font-semibold text-slate-500 uppercase">Incorrect / Blank</span>
+            <span id="statIncorrect" class="text-xl font-extrabold text-rose-600 mt-0.5 block">0</span>
+          </div>
+          <div class="p-4 text-center">
+            <span class="block text-xs font-semibold text-slate-500 uppercase">Time Taken</span>
+            <span id="statTimeTaken" class="text-xl font-extrabold text-slate-800 mt-0.5 block font-mono">00:00</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="p-5 sm:px-8 flex flex-wrap items-center justify-between gap-3 bg-white">
+          <button id="returnHomeBtn" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-sm font-bold text-slate-700 transition">
+            ← New Test Configuration
+          </button>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="retakeMissedBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition">
+              Retake Missed Questions
+            </button>
+            <button id="retakeAllBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+              Retake Same Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Breakdown List -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200">
+          <h3 class="text-lg font-bold text-slate-900">Detailed Question Review</h3>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <button type="button" data-filter="all" class="review-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white">All</button>
+            <button type="button" data-filter="incorrect" class="review-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Missed Only</button>
+            <button type="button" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Correct Only</button>
+          </div>
+        </div>
+
+        <div id="reviewList" class="space-y-4">
+          <!-- Review items injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-in">
+      <div class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">Submit Your CBT Exam?</h3>
+      <p id="submitModalMessage" class="text-sm text-slate-600 mt-2 leading-relaxed">
+        You have answered 15 out of 20 questions. Once submitted, you cannot change your answers.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button id="cancelSubmitBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+          Continue Working
+        </button>
+        <button id="confirmSubmitBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+          Yes, Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <span>PHY102: Electricity, Magnetism and Modern Physics — Fill-in-the-Gap CBT</span>
+      <span>Curated from Winsmart Academy Exam Summary</span>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC & QUESTION BANK ==================== -->
+  <script>
+    /**
+     * Comprehensive PHY102 Fill-in-the-Gap Question Bank
+     * Extracted directly from PHY102_ELECTRICITY__MAGNETISM_AND_MODERN_PHYSICS_SUMMARY.pdf
+     */
+    const QUESTION_BANK = [
+      // --- Module 1: Electrostatics & Coulomb's Law ---
+      {
+        id: 1,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "________ and thunder are two common phenomena in our hot and humid atmosphere in Nigeria.",
+        answer: "Lightning",
+        aliases: ["lightning", "lightening"]
+      },
+      {
+        id: 2,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "A physicist named ________ demonstrated as long ago as 1752 that thunder clouds are charged with electricity.",
+        answer: "Benjamin Franklin",
+        aliases: ["benjamin franklin", "franklin"]
+      },
+      {
+        id: 3,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "The force responsible for holding electrons to nuclei to form atoms and molecules is called ________ force.",
+        answer: "Electrostatic",
+        aliases: ["electrostatic", "electric", "electrostatic force", "electric force"]
+      },
+      {
+        id: 4,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "The study of static electric charges is known as ________.",
+        answer: "Electrostatics",
+        aliases: ["electrostatics", "electrostatic"]
+      },
+      {
+        id: 5,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "The ancient ________ discovered that amber when rubbed with silk acquired the property of attracting light objects.",
+        answer: "Greeks",
+        aliases: ["greeks", "greek"]
+      },
+      {
+        id: 6,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "Two ebonite rods when rubbed with fur exert a force of ________ on each other.",
+        answer: "Repulsion",
+        aliases: ["repulsion", "force of repulsion"]
+      },
+      {
+        id: 7,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "A ________ rod rubbed with silk is said to have a positive charge.",
+        answer: "Glass",
+        aliases: ["glass"]
+      },
+      {
+        id: 8,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "The process of charging bodies by means of rubbing them together is called charging by ________.",
+        answer: "Friction",
+        aliases: ["friction", "charging by friction"]
+      },
+      {
+        id: 9,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "The SI unit of electric charge is the ________.",
+        answer: "Coulomb",
+        aliases: ["coulomb", "coulombs", "c"]
+      },
+      {
+        id: 10,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "A ________ is the quantity of charge flowing per second through a conductor in which there is a steady current of 1 A.",
+        answer: "Coulomb",
+        aliases: ["coulomb", "1 coulomb"]
+      },
+      {
+        id: 11,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "The algebraic sum of equal and opposite charges on two bodies is ________.",
+        answer: "Zero",
+        aliases: ["zero", "0"]
+      },
+      {
+        id: 12,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "The magnitude of electrostatic forces between charged spheres was first investigated quantitatively in 1785 by ________.",
+        answer: "Charles Coulomb",
+        aliases: ["charles coulomb", "coulomb"]
+      },
+      {
+        id: 13,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "The permittivity of a vacuum denoted by ε₀ is called the permittivity of ________.",
+        answer: "Free space",
+        aliases: ["free space", "vacuum"]
+      },
+      {
+        id: 14,
+        topic: "Electrostatics & Coulomb's Law",
+        prompt: "The principle that the total force on a charge is the vector sum of forces due to individual charges independently is the principle of ________.",
+        answer: "Superposition",
+        aliases: ["superposition", "principle of superposition"]
+      },
+
+      // --- Module 2: Electric Field, Gauss's Law & Capacitors ---
+      {
+        id: 15,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "A region where an electric charge experiences a mechanical force is called an ________.",
+        answer: "Electric field",
+        aliases: ["electric field", "electrostatic field"]
+      },
+      {
+        id: 16,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "A ________ is defined as a path along which a free positive point charge would travel in an electric field.",
+        answer: "Field line",
+        aliases: ["field line", "field lines", "line of force", "lines of force", "electric field line"]
+      },
+      {
+        id: 17,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "________ law states that the total electric flux through any closed surface is proportional to the net charge enclosed.",
+        answer: "Gauss's",
+        aliases: ["gauss's", "gauss", "gausss", "gauss law", "gauss's law"]
+      },
+      {
+        id: 18,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "Gauss's law applies to any hypothetical closed surface called a ________ surface.",
+        answer: "Gaussian",
+        aliases: ["gaussian", "gaussian surface"]
+      },
+      {
+        id: 19,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "The work done per unit positive charge in moving a charge from infinity to a point in an electric field is called ________.",
+        answer: "Electric potential",
+        aliases: ["electric potential", "potential"]
+      },
+      {
+        id: 20,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "A pair of equal and opposite charges separated by a small vector distance is called an electric ________.",
+        answer: "Dipole",
+        aliases: ["dipole", "electric dipole"]
+      },
+      {
+        id: 21,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "The SI unit of capacitance (coulomb per volt) is known as the ________.",
+        answer: "Farad",
+        aliases: ["farad", "f", "farads"]
+      },
+      {
+        id: 22,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "An electrical insulating material placed between the plates of a capacitor is also known as a ________.",
+        answer: "Dielectric",
+        aliases: ["dielectric", "dielectrics"]
+      },
+      {
+        id: 23,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "When a dielectric material is subjected to a sufficiently strong electric field, it undergoes ________ and becomes a conductor.",
+        answer: "Dielectric breakdown",
+        aliases: ["dielectric breakdown", "breakdown"]
+      },
+      {
+        id: 24,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "The maximum electric field a material can withstand without the occurrence of breakdown is called ________.",
+        answer: "Dielectric strength",
+        aliases: ["dielectric strength"]
+      },
+      {
+        id: 25,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "When a dielectric material is inserted between the plates of a capacitor, it ________ its capacitance.",
+        answer: "Increases",
+        aliases: ["increases", "increase"]
+      },
+      {
+        id: 26,
+        topic: "Electric Field, Gauss's Law & Capacitors",
+        prompt: "For capacitors connected in series, each capacitor stores the same ________.",
+        answer: "Charge",
+        aliases: ["charge", "electric charge"]
+      },
+
+      // --- Module 3: Current Electricity & Circuits ---
+      {
+        id: 27,
+        topic: "Current Electricity & Circuits",
+        prompt: "The energy per unit charge converted from other forms into electrical energy by a battery or dynamo is called ________.",
+        answer: "Electromotive force",
+        aliases: ["electromotive force", "emf", "e.m.f", "e.m.f."]
+      },
+      {
+        id: 28,
+        topic: "Current Electricity & Circuits",
+        prompt: "A point in an electrical network where three or more conductors are joined is called a ________.",
+        answer: "Branch point",
+        aliases: ["branch point", "junction", "node"]
+      },
+      {
+        id: 29,
+        topic: "Current Electricity & Circuits",
+        prompt: "The current per unit area perpendicular to the velocity of the charge carriers is defined as ________.",
+        answer: "Current density",
+        aliases: ["current density"]
+      },
+      {
+        id: 30,
+        topic: "Current Electricity & Circuits",
+        prompt: "A resistance of 1 volt per ampere (1 V/A) is called one ________.",
+        answer: "Ohm",
+        aliases: ["ohm", "1 ohm", "ohms"]
+      },
+      {
+        id: 31,
+        topic: "Current Electricity & Circuits",
+        prompt: "A perfect conductor has ________ resistivity.",
+        answer: "Zero",
+        aliases: ["zero", "0"]
+      },
+      {
+        id: 32,
+        topic: "Current Electricity & Circuits",
+        prompt: "The resistivity of a semiconductor ________ rapidly with increasing temperature.",
+        answer: "Decreases",
+        aliases: ["decreases", "decrease"]
+      },
+      {
+        id: 33,
+        topic: "Current Electricity & Circuits",
+        prompt: "Kirchhoff's ________ rule is a statement of the principle of conservation of energy in a closed conducting path.",
+        answer: "Loop",
+        aliases: ["loop", "loop rule", "second", "2nd"]
+      },
+      {
+        id: 34,
+        topic: "Current Electricity & Circuits",
+        prompt: "Kirchhoff's junction (point) rule is a statement of the conservation of ________.",
+        answer: "Charge",
+        aliases: ["charge", "electric charge"]
+      },
+      {
+        id: 35,
+        topic: "Current Electricity & Circuits",
+        prompt: "The most widely used bridge method for measuring unknown electrical resistance is the ________.",
+        answer: "Wheatstone bridge",
+        aliases: ["wheatstone bridge", "wheatstone"]
+      },
+      {
+        id: 36,
+        topic: "Current Electricity & Circuits",
+        prompt: "A practical slide-wire form of the Wheatstone bridge used in laboratories is the ________.",
+        answer: "Meter bridge",
+        aliases: ["meter bridge", "metre bridge"]
+      },
+      {
+        id: 37,
+        topic: "Current Electricity & Circuits",
+        prompt: "A ________ consists of a resistance wire of uniform cross-section through which a steady current is passed to measure e.m.f.",
+        answer: "Potentiometer",
+        aliases: ["potentiometer"]
+      },
+
+      // --- Module 4: Magnetism & Electromagnetism ---
+      {
+        id: 38,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "A ________ is a place where two magnetic fields are equal and opposite so that the resultant magnetic force is zero.",
+        answer: "Neutral point",
+        aliases: ["neutral point", "neutral"]
+      },
+      {
+        id: 39,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "The ________ rule states that if a right-handed screw moves forward in the direction of conventional current, its rotation gives the direction of the magnetic field lines.",
+        answer: "Right-hand screw",
+        aliases: ["right-hand screw", "right hand screw", "corkscrew", "maxwell's corkscrew"]
+      },
+      {
+        id: 40,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "A long cylindrical coil carrying an electric current that produces a magnetic field similar to a bar magnet is called a ________.",
+        answer: "Solenoid",
+        aliases: ["solenoid"]
+      },
+      {
+        id: 41,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "The SI unit of magnetic flux equal to one volt-second (Vs) is called a ________.",
+        answer: "Weber",
+        aliases: ["weber", "wb", "webers"]
+      },
+      {
+        id: 42,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "The ________ is a machine that uses crossed electric and magnetic fields to accelerate charged particles and ions to high velocities.",
+        answer: "Cyclotron",
+        aliases: ["cyclotron", "cyclotrons"]
+      },
+      {
+        id: 43,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "In a cathode ray oscilloscope (CRO), fast-moving electrons strike a glass screen coated with zinc sulphide to cause ________.",
+        answer: "Fluorescence",
+        aliases: ["fluorescence"]
+      },
+      {
+        id: 44,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "Lines joining places on the map of the Earth where the magnetic declination is the same are called ________ lines.",
+        answer: "Isogonic",
+        aliases: ["isogonic", "isogonic lines"]
+      },
+      {
+        id: 45,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "Lines passing through places on the Earth having zero magnetic declination are called ________ lines.",
+        answer: "Agonic",
+        aliases: ["agonic", "agonic lines"]
+      },
+      {
+        id: 46,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "Lines joining places on the Earth where the angle of magnetic dip is the same are called ________ lines.",
+        answer: "Isoclinic",
+        aliases: ["isoclinic", "isoclinic lines"]
+      },
+      {
+        id: 47,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "A line passing through places on the Earth having zero magnetic dip (the magnetic equator) is called an ________ line.",
+        answer: "Aclinic",
+        aliases: ["aclinic", "aclinic line"]
+      },
+      {
+        id: 48,
+        topic: "Magnetism & Electromagnetism",
+        prompt: "________ law states that an induced e.m.f. flows in such a direction as to oppose the change or motion producing it.",
+        answer: "Lenz's",
+        aliases: ["lenz's", "lenz", "lenzs", "lenz's law", "lenz law"]
+      },
+
+      // --- Module 5: Electrolysis & Cells ---
+      {
+        id: 49,
+        topic: "Electrolysis & Cells",
+        prompt: "The electrode by which the flow of electrons enters the electrolyte is called the ________.",
+        answer: "Cathode",
+        aliases: ["cathode"]
+      },
+      {
+        id: 50,
+        topic: "Electrolysis & Cells",
+        prompt: "The ________ of a substance is the mass liberated in electrolysis by 1 coulomb of electricity.",
+        answer: "Electrochemical equivalent",
+        aliases: ["electrochemical equivalent", "ece", "z"]
+      },
+      {
+        id: 51,
+        topic: "Electrolysis & Cells",
+        prompt: "The Ionic Theory of Electrolysis was put forward by ________ in 1887.",
+        answer: "Arrhenius",
+        aliases: ["arrhenius", "svante arrhenius"]
+      },
+      {
+        id: 52,
+        topic: "Electrolysis & Cells",
+        prompt: "Secondary cells that can be charged and discharged repeatedly are also referred to as ________.",
+        answer: "Accumulators",
+        aliases: ["accumulators", "accumulator"]
+      },
+      {
+        id: 53,
+        topic: "Electrolysis & Cells",
+        prompt: "The use of electrolysis to coat one metal with a thin layer of another metal is called ________.",
+        answer: "Electroplating",
+        aliases: ["electroplating"]
+      },
+
+      // --- Module 6: AC, Transformers & Rectification ---
+      {
+        id: 54,
+        topic: "AC, Transformers & Rectification",
+        prompt: "A ________ is a device which changes an alternating potential difference from one value to another using the principle of mutual induction.",
+        answer: "Transformer",
+        aliases: ["transformer", "transformers"]
+      },
+      {
+        id: 55,
+        topic: "AC, Transformers & Rectification",
+        prompt: "The conversion of alternating current (a.c.) into direct current (d.c.) is called ________.",
+        answer: "Rectification",
+        aliases: ["rectification"]
+      },
+      {
+        id: 56,
+        topic: "AC, Transformers & Rectification",
+        prompt: "An electronic component such as a capacitor or resistor that is incapable of signal amplification is referred to as a ________ element.",
+        answer: "Passive",
+        aliases: ["passive", "passive element"]
+      },
+      {
+        id: 57,
+        topic: "AC, Transformers & Rectification",
+        prompt: "An electronic component such as a transistor that is capable of amplification is said to be an ________ element.",
+        answer: "Active",
+        aliases: ["active", "active element"]
+      },
+
+      // --- Module 7: Modern Physics & Radioactivity ---
+      {
+        id: 58,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "The emission of electrons from metal surfaces when electromagnetic radiation of sufficiently high frequency falls on them is called the ________.",
+        answer: "Photoelectric effect",
+        aliases: ["photoelectric effect", "photoelectric"]
+      },
+      {
+        id: 59,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "The emission of electrons from a heated metal surface is referred to as ________.",
+        answer: "Thermionic emission",
+        aliases: ["thermionic emission", "thermionic effect", "thermionic"]
+      },
+      {
+        id: 60,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "The generation of an e.m.f. in a circuit containing two different metals whose junctions are maintained at different temperatures is the ________ effect.",
+        answer: "Seebeck",
+        aliases: ["seebeck", "seebeck effect", "thermoelectric", "thermoelectric effect"]
+      },
+      {
+        id: 61,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "An ideal system that absorbs all incoming electromagnetic radiation falling on it is called a ________.",
+        answer: "Blackbody",
+        aliases: ["blackbody", "black body", "black-body"]
+      },
+      {
+        id: 62,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "In 1900, ________ developed a quantum formula for blackbody radiation using discrete energy packets called quanta.",
+        answer: "Max Planck",
+        aliases: ["max planck", "planck"]
+      },
+      {
+        id: 63,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "The electron was discovered in 1897 by ________.",
+        answer: "J.J. Thomson",
+        aliases: ["j.j. thomson", "jj thomson", "thomson", "j j thomson"]
+      },
+      {
+        id: 64,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "In 1913, ________ applied the quantum theory to the nuclear atom to explain atomic energy levels.",
+        answer: "Niels Bohr",
+        aliases: ["niels bohr", "bohr", "neils bohr"]
+      },
+      {
+        id: 65,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "________ are electromagnetic radiations of short wavelength produced when fast-moving electrons are stopped by a metal target.",
+        answer: "X-rays",
+        aliases: ["x-rays", "x-ray", "xrays", "xray"]
+      },
+      {
+        id: 66,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "The spontaneous disintegration of unstable atomic nuclei accompanied by the emission of alpha, beta, or gamma radiation is called ________.",
+        answer: "Radioactivity",
+        aliases: ["radioactivity", "radioactive decay"]
+      },
+      {
+        id: 67,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "Protons and neutrons, both being constituents of the atomic nucleus, are collectively called ________.",
+        answer: "Nucleons",
+        aliases: ["nucleons", "nucleon"]
+      },
+      {
+        id: 68,
+        topic: "Modern Physics & Radioactivity",
+        prompt: "Atoms of the same element having the same atomic number (protons) but different numbers of neutrons are called ________.",
+        answer: "Isotopes",
+        aliases: ["isotopes", "isotope"]
+      }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    const state = {
+      selectedCount: 20,
+      mode: 'practice', // 'practice' | 'exam'
+      useTimer: true,
+      shuffle: true,
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},     // { questionId: "user string" }
+      checkedStatus: {},   // { questionId: true } (for practice mode)
+      flagged: {},         // { questionId: true }
+      timerInterval: null,
+      secondsRemaining: 0,
+      totalSecondsAllocated: 0,
+      startTime: null,
+      endTime: null
+    };
+
+    // ==================== DOM ELEMENT REFERENCES ====================
+    const setupScreen = document.getElementById('setupScreen');
+    const examScreen = document.getElementById('examScreen');
+    const resultsScreen = document.getElementById('resultsScreen');
+    const examHeaderStatus = document.getElementById('examHeaderStatus');
+    const topProgressBarContainer = document.getElementById('topProgressBarContainer');
+    const topProgressBar = document.getElementById('topProgressBar');
+    const headerQCounter = document.getElementById('headerQCounter');
+    const timerContainer = document.getElementById('timerContainer');
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    const topicSelect = document.getElementById('topicSelect');
+    const countBtns = document.querySelectorAll('.count-btn');
+    const modeRadios = document.querySelectorAll('input[name="cbtMode"]');
+    const timerToggle = document.getElementById('timerToggle');
+    const shuffleToggle = document.getElementById('shuffleToggle');
+    const startExamBtn = document.getElementById('startExamBtn');
+
+    const questionNumberBadge = document.getElementById('questionNumberBadge');
+    const questionTopicBadge = document.getElementById('questionTopicBadge');
+    const flagBtn = document.getElementById('flagBtn');
+    const flagBtnText = document.getElementById('flagBtnText');
+    const questionPrompt = document.getElementById('questionPrompt');
+    const answerInput = document.getElementById('answerInput');
+    const checkAnswerBtn = document.getElementById('checkAnswerBtn');
+    const feedbackBanner = document.getElementById('feedbackBanner');
+    const feedbackIcon = document.getElementById('feedbackIcon');
+    const feedbackTitle = document.getElementById('feedbackTitle');
+    const feedbackDetail = document.getElementById('feedbackDetail');
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const openSubmitModalBtn = document.getElementById('openSubmitModalBtn');
+    const paletteSidebar = document.getElementById('paletteSidebar');
+    const mobilePaletteBtn = document.getElementById('mobilePaletteBtn');
+    const answeredSummaryText = document.getElementById('answeredSummaryText');
+    const questionGrid = document.getElementById('questionGrid');
+
+    const submitModal = document.getElementById('submitModal');
+    const submitModalMessage = document.getElementById('submitModalMessage');
+    const cancelSubmitBtn = document.getElementById('cancelSubmitBtn');
+    const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+    // ==================== HELPER FUNCTIONS ====================
+
+    /**
+     * Normalizes user input and target answers for flexible, fair grading:
+     * - Lowercase
+     * - Trims outer whitespace & collapses internal spaces
+     * - Strips trailing punctuation (periods, commas, semicolons)
+     */
+    function normalizeText(str) {
+      if (!str) return '';
+      return str
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/[.,;:!?]+$/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    /**
+     * Checks if a user's answer matches the canonical answer or any accepted alias
+     */
+    function isAnswerCorrect(question, userRawInput) {
+      const normalizedUser = normalizeText(userRawInput);
+      if (!normalizedUser) return false;
+
+      const validTargets = [question.answer, ...(question.aliases || [])].map(normalizeText);
+      return validTargets.includes(normalizedUser);
+    }
+
+    /**
+     * Fisher-Yates Array Shuffle
+     */
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * Format seconds as MM:SS
+     */
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(Math.max(0, totalSeconds) / 60);
+      const secs = Math.max(0, totalSeconds) % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // ==================== SETUP SCREEN LISTENERS ====================
+
+    // Question Count Buttons
+    countBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        countBtns.forEach(b => {
+          b.classList.remove('border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+          b.classList.add('border-slate-200', 'text-slate-700');
+        });
+        btn.classList.remove('border-slate-200', 'text-slate-700');
+        btn.classList.add('border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+
+        const val = btn.getAttribute('data-count');
+        state.selectedCount = val === 'ALL' ? 'ALL' : parseInt(val, 10);
+      });
+    });
+
+    // Mode Selection Visual Styling
+    modeRadios.forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        state.mode = e.target.value;
+        document.querySelectorAll('.mode-card').forEach(card => {
+          const input = card.querySelector('input');
+          if (input.checked) {
+            card.classList.remove('border-slate-200');
+            card.classList.add('border-indigo-600', 'bg-indigo-50/60');
+          } else {
+            card.classList.remove('border-indigo-600', 'bg-indigo-50/60');
+            card.classList.add('border-slate-200');
+          }
+        });
+      });
+    });
+
+    // Start Assessment Handler
+    startExamBtn.addEventListener('click', () => {
+      const selectedTopic = topicSelect.value;
+      let pool = selectedTopic === 'ALL'
+        ? [...QUESTION_BANK]
+        : QUESTION_BANK.filter(q => q.topic === selectedTopic);
+
+      if (shuffleToggle.checked) {
+        pool = shuffleArray(pool);
+      }
+
+      if (state.selectedCount !== 'ALL' && pool.length > state.selectedCount) {
+        pool = pool.slice(0, state.selectedCount);
+      }
+
+      startSessionWithQuestions(pool);
+    });
+
+    /**
+     * Initializes an exam session with a given list of questions
+     */
+    function startSessionWithQuestions(questionsList) {
+      state.questions = questionsList;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.checkedStatus = {};
+      state.flagged = {};
+      state.useTimer = timerToggle.checked;
+      state.startTime = Date.now();
+      state.endTime = null;
+
+      // Clear any existing timer
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+
+      // Setup Timer (45 seconds per question)
+      if (state.useTimer) {
+        state.totalSecondsAllocated = state.questions.length * 45;
+        state.secondsRemaining = state.totalSecondsAllocated;
+        timerContainer.classList.remove('hidden');
+        timerContainer.classList.add('flex');
+        updateTimerUI();
+        state.timerInterval = setInterval(() => {
+          state.secondsRemaining--;
+          updateTimerUI();
+          if (state.secondsRemaining <= 0) {
+            clearInterval(state.timerInterval);
+            finalizeAndShowResults();
+          }
+        }, 1000);
+      } else {
+        timerContainer.classList.add('hidden');
+        timerContainer.classList.remove('flex');
+      }
+
+      // Toggle UI visibility
+      setupScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      examScreen.classList.remove('hidden');
+      examHeaderStatus.classList.remove('hidden');
+      examHeaderStatus.classList.add('flex');
+      topProgressBarContainer.classList.remove('hidden');
+
+      // Show/Hide Check Answer button based on mode
+      if (state.mode === 'practice') {
+        checkAnswerBtn.classList.remove('hidden');
+      } else {
+        checkAnswerBtn.classList.add('hidden');
+      }
+
+      renderQuestion();
+      renderPalette();
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(state.secondsRemaining);
+      if (state.secondsRemaining <= 60) {
+        timerContainer.classList.remove('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        timerContainer.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-700', 'animate-pulse');
+      } else {
+        timerContainer.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        timerContainer.classList.remove('bg-rose-50', 'border-rose-300', 'text-rose-700', 'animate-pulse');
+      }
+    }
+
+    // ==================== EXAM INTERFACE RENDERING ====================
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const currentNum = state.currentIndex + 1;
+
+      // Update Header Counters & Progress Bar
+      headerQCounter.textContent = `${currentNum} / ${total}`;
+      questionNumberBadge.textContent = `Question ${currentNum} of ${total}`;
+      questionTopicBadge.textContent = q.topic;
+
+      const answeredCount = Object.keys(state.userAnswers).filter(id => state.userAnswers[id].trim() !== '').length;
+      const progressPct = Math.round((answeredCount / total) * 100);
+      topProgressBar.style.width = `${progressPct}%`;
+      answeredSummaryText.textContent = `${answeredCount} / ${total} Answered`;
+
+      // Render Question Prompt with highlighted visual blank
+      const currentAnswer = state.userAnswers[q.id] || '';
+      const blankDisplay = currentAnswer.trim()
+        ? `<span class="inline-block px-3 py-0.5 mx-1 rounded-md bg-indigo-50 border-b-2 border-indigo-600 text-indigo-700 font-bold">${escapeHTML(currentAnswer.trim())}</span>`
+        : `<span class="inline-block w-32 sm:w-44 border-b-2 border-dashed border-indigo-500 mx-1 text-center text-indigo-400 font-mono text-sm">[ ? ]</span>`;
+
+      questionPrompt.innerHTML = q.prompt.replace('________', blankDisplay);
+
+      // Populate Input Box
+      answerInput.value = currentAnswer;
+
+      // Update Flag Button State
+      if (state.flagged[q.id]) {
+        flagBtn.classList.add('bg-amber-100', 'text-amber-800', 'border-amber-300');
+        flagBtnText.textContent = 'Flagged';
+      } else {
+        flagBtn.classList.remove('bg-amber-100', 'text-amber-800', 'border-amber-300');
+        flagBtnText.textContent = 'Flag for Review';
+      }
+
+      // Render Feedback Banner if in Practice Mode and already checked
+      if (state.mode === 'practice' && state.checkedStatus[q.id]) {
+        showPracticeFeedback(q, currentAnswer);
+      } else {
+        feedbackBanner.classList.add('hidden');
+      }
+
+      // Prev / Next Button States
+      prevBtn.disabled = state.currentIndex === 0;
+      if (state.currentIndex === total - 1) {
+        nextBtn.innerHTML = `<span>Review & Finish</span>`;
+      } else {
+        nextBtn.innerHTML = `
+          <span>Next</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        `;
+      }
+
+      // Focus input automatically on desktop
+      if (window.innerWidth >= 768) {
+        answerInput.focus();
+      }
+
+      renderPalette();
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, match => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[match]));
+    }
+
+    /**
+     * Displays instant feedback in Practice Mode
+     */
+    function showPracticeFeedback(question, userAnswer) {
+      const correct = isAnswerCorrect(question, userAnswer);
+      feedbackBanner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+
+      if (correct) {
+        feedbackBanner.classList.add('bg-emerald-50', 'border-emerald-200');
+        feedbackIcon.className = 'w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs';
+        feedbackIcon.textContent = '✓';
+        feedbackTitle.className = 'text-sm font-bold text-emerald-900';
+        feedbackTitle.textContent = 'Correct Answer!';
+        feedbackDetail.className = 'text-xs sm:text-sm mt-1 text-emerald-800';
+        feedbackDetail.innerHTML = `Well done! <strong>${escapeHTML(question.answer)}</strong> completes the statement accurately.`;
+      } else {
+        feedbackBanner.classList.add('bg-rose-50', 'border-rose-200');
+        feedbackIcon.className = 'w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs';
+        feedbackIcon.textContent = '✕';
+        feedbackTitle.className = 'text-sm font-bold text-rose-900';
+        feedbackTitle.textContent = userAnswer.trim() ? 'Not Quite Right' : 'No Answer Entered';
+        feedbackDetail.className = 'text-xs sm:text-sm mt-1 text-rose-800';
+        feedbackDetail.innerHTML = `The expected answer is: <strong class="underline">${escapeHTML(question.answer)}</strong>`;
+      }
+    }
+
+    /**
+     * Renders the numbered Question Navigator grid
+     */
+    function renderPalette() {
+      questionGrid.innerHTML = '';
+      state.questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = (state.userAnswers[q.id] || '').trim() !== '';
+        const isFlagged = !!state.flagged[q.id];
+
+        let classes = 'h-10 rounded-lg text-xs font-bold transition flex items-center justify-center border ';
+
+        if (isCurrent) {
+          classes += 'bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-300';
+        } else if (isFlagged) {
+          classes += 'bg-amber-400 text-slate-900 border-amber-500';
+        } else if (isAnswered) {
+          if (state.mode === 'practice' && state.checkedStatus[q.id]) {
+            const ok = isAnswerCorrect(q, state.userAnswers[q.id]);
+            classes += ok
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          } else {
+            classes += 'bg-emerald-500 text-white border-emerald-600';
+          }
+        } else {
+          classes += 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        }
+
+        btn.className = classes;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          if (window.innerWidth < 1024) {
+            paletteSidebar.classList.add('hidden');
+          }
+        });
+
+        questionGrid.appendChild(btn);
+      });
+    }
+
+    // ==================== INPUT & NAVIGATION LISTENERS ====================
+
+    // Live input sync
+    answerInput.addEventListener('input', (e) => {
+      const q = state.questions[state.currentIndex];
+      state.userAnswers[q.id] = e.target.value;
+
+      // Update inline preview inside prompt
+      const val = e.target.value.trim();
+      const blankDisplay = val
+        ? `<span class="inline-block px-3 py-0.5 mx-1 rounded-md bg-indigo-50 border-b-2 border-indigo-600 text-indigo-700 font-bold">${escapeHTML(val)}</span>`
+        : `<span class="inline-block w-32 sm:w-44 border-b-2 border-dashed border-indigo-500 mx-1 text-center text-indigo-400 font-mono text-sm">[ ? ]</span>`;
+      questionPrompt.innerHTML = q.prompt.replace('________', blankDisplay);
+
+      // Update answered progress
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.userAnswers).filter(id => state.userAnswers[id].trim() !== '').length;
+      topProgressBar.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+      answeredSummaryText.textContent = `${answeredCount} / ${total} Answered`;
+
+      renderPalette();
+    });
+
+    // Keyboard Enter shortcut inside input
+    answerInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = state.questions[state.currentIndex];
+        if (state.mode === 'practice' && !state.checkedStatus[q.id]) {
+          state.checkedStatus[q.id] = true;
+          showPracticeFeedback(q, answerInput.value);
+          renderPalette();
+        } else if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderQuestion();
+        } else {
+          openSubmitConfirmation();
+        }
+      }
+    });
+
+    // Check Answer button (Practice Mode)
+    checkAnswerBtn.addEventListener('click', () => {
+      const q = state.questions[state.currentIndex];
+      state.checkedStatus[q.id] = true;
+      showPracticeFeedback(q, answerInput.value);
+      renderPalette();
+    });
+
+    // Flag for Review toggle
+    flagBtn.addEventListener('click', () => {
+      const q = state.questions[state.currentIndex];
+      state.flagged[q.id] = !state.flagged[q.id];
+      renderQuestion();
+    });
+
+    // Previous Button
+    prevBtn.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Next Button
+    nextBtn.addEventListener('click', () => {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        openSubmitConfirmation();
+      }
+    });
+
+    // Mobile Palette Toggle
+    mobilePaletteBtn.addEventListener('click', () => {
+      paletteSidebar.classList.toggle('hidden');
+    });
+
+    // ==================== SUBMISSION & RESULTS LOGIC ====================
+
+    function openSubmitConfirmation() {
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.userAnswers).filter(id => state.userAnswers[id].trim() !== '').length;
+      const unansweredCount = total - answeredCount;
+
+      if (unansweredCount > 0) {
+        submitModalMessage.innerHTML = `You have answered <strong>${answeredCount}</strong> out of <strong>${total}</strong> questions (<span class="text-amber-600 font-semibold">${unansweredCount} unanswered</span>). Are you sure you want to submit now?`;
+      } else {
+        submitModalMessage.innerHTML = `You have answered all <strong>${total}</strong> questions! Ready to submit and view your score?`;
+      }
+
+      submitModal.classList.remove('hidden');
+    }
+
+    openSubmitModalBtn.addEventListener('click', openSubmitConfirmation);
+
+    cancelSubmitBtn.addEventListener('click', () => {
+      submitModal.classList.add('hidden');
+    });
+
+    confirmSubmitBtn.addEventListener('click', () => {
+      submitModal.classList.add('hidden');
+      finalizeAndShowResults();
+    });
+
+    function finalizeAndShowResults() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      state.endTime = Date.now();
+
+      // Calculate Score
+      let correctCount = 0;
+      const missedQuestions = [];
+
+      state.questions.forEach(q => {
+        const userAns = state.userAnswers[q.id] || '';
+        if (isAnswerCorrect(q, userAns)) {
+          correctCount++;
+        } else {
+          missedQuestions.push(q);
+        }
+      });
+
+      const total = state.questions.length;
+      const incorrectCount = total - correctCount;
+      const percentage = Math.round((correctCount / total) * 100);
+
+      // Time Taken calculation
+      const elapsedSeconds = Math.max(1, Math.round((state.endTime - state.startTime) / 1000));
+      document.getElementById('statTimeTaken').textContent = formatTime(elapsedSeconds);
+
+      // Update Summary Metrics
+      document.getElementById('scorePercentage').textContent = `${percentage}%`;
+      document.getElementById('scoreFraction').textContent = `${correctCount} / ${total}`;
+      document.getElementById('statCorrect').textContent = correctCount;
+      document.getElementById('statIncorrect').textContent = incorrectCount;
+
+      // Grade Badge
+      const gradeBadge = document.getElementById('gradeBadge');
+      if (percentage >= 70) {
+        gradeBadge.textContent = 'Grade: A (Excellent)';
+        gradeBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3';
+      } else if (percentage >= 60) {
+        gradeBadge.textContent = 'Grade: B (Very Good)';
+        gradeBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-3';
+      } else if (percentage >= 50) {
+        gradeBadge.textContent = 'Grade: C (Credit)';
+        gradeBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-3';
+      } else {
+        gradeBadge.textContent = 'Needs Revision — Keep Practicing!';
+        gradeBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/30 mb-3';
+      }
+
+      // Show/Hide Retake Missed button
+      const retakeMissedBtn = document.getElementById('retakeMissedBtn');
+      if (missedQuestions.length > 0) {
+        retakeMissedBtn.classList.remove('hidden');
+        retakeMissedBtn.textContent = `Retake Missed (${missedQuestions.length})`;
+        retakeMissedBtn.onclick = () => startSessionWithQuestions(shuffleArray(missedQuestions));
+      } else {
+        retakeMissedBtn.classList.add('hidden');
+      }
+
+      // Render Detailed Review List
+      renderReviewList('all');
+
+      // Switch Screen
+      examScreen.classList.add('hidden');
+      examHeaderStatus.classList.add('hidden');
+      examHeaderStatus.classList.remove('flex');
+      topProgressBarContainer.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReviewList(filter) {
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      state.questions.forEach((q, idx) => {
+        const userAns = (state.userAnswers[q.id] || '').trim();
+        const correct = isAnswerCorrect(q, userAns);
+
+        if (filter === 'correct' && !correct) return;
+        if (filter === 'incorrect' && correct) return;
+
+        const card = document.createElement('div');
+        card.className = `p-4 sm:p-5 rounded-xl border ${correct ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}`;
+
+        const formattedPrompt = q.prompt.replace(
+          '________',
+          `<span class="font-bold underline px-1 ${correct ? 'text-emerald-700' : 'text-indigo-700'}">${escapeHTML(q.answer)}</span>`
+        );
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-white border border-slate-200 text-slate-700">
+                Q${idx + 1}
+              </span>
+              <span class="text-xs font-medium text-slate-500">${escapeHTML(q.topic)}</span>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${correct ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${correct ? '✓ Correct' : '✕ Incorrect'}
+            </span>
+          </div>
+          <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed mb-3">
+            ${formattedPrompt}
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+              <span class="text-slate-400 font-semibold block">Your Response:</span>
+              <span class="font-bold ${correct ? 'text-emerald-700' : 'text-rose-600'}">
+                ${userAns ? escapeHTML(userAns) : '<em>(Left Blank)</em>'}
+              </span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+              <span class="text-slate-400 font-semibold block">Correct Answer:</span>
+              <span class="font-bold text-slate-900">${escapeHTML(q.answer)}</span>
+            </div>
+          </div>
+        `;
+
+        reviewList.appendChild(card);
+      });
+
+      if (reviewList.children.length === 0) {
+        reviewList.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No questions match this filter.</p>`;
+      }
+    }
+
+    // Review Filter Buttons
+    document.querySelectorAll('.review-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.review-filter-btn').forEach(b => {
+          b.classList.remove('bg-slate-900', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        btn.classList.add('bg-slate-900', 'text-white');
+        renderReviewList(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // Results Navigation Buttons
+    document.getElementById('returnHomeBtn').addEventListener('click', () => {
+      resultsScreen.classList.add('hidden');
+      setupScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('retakeAllBtn').addEventListener('click', () => {
+      startSessionWithQuestions(shuffleArray(state.questions));
+    });
+  </script>
+</body>
+</html>
